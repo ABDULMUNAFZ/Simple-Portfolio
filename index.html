@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashmar Sharoon | Portfolio</title>
+
+  <!-- Optimized Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- GLOBAL ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Nunito Sans", "Futura", "Trebuchet MS", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      background-color: #edebdc;
+      color: #111;
+      overflow-x: hidden;
+      will-change: scroll-position;
+    }
+
+    h1, h2, h3 {
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      color: #000;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #e778a8;
+      margin: 10px auto 0;
+    }
+
+    a {
+      color: #e778a8;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    /* ---------- NAVBAR ---------- */
+    header {
+      position: fixed;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      background: #2d5a40;
+      color: white;
+      padding: 0.8rem 1.2rem;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+      border-radius: 50px;
+      backdrop-filter: blur(5px);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav h1 {
+      font-size: 1.4rem;
+      color: #f5f5f5;
+      margin-left: 1rem;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 15px;
+      margin-right: 1rem;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      color: #f5f5f5;
+      font-weight: 600;
+      transition: background 0.25s ease;
+      font-size: 1rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    nav ul li a:hover {
+      background: #e778a8;
+      color: #fff;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section {
+      padding: 8rem 8% 6rem 8%;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: transform 0.8s ease, opacity 1s ease;
+      will-change: transform, opacity;
+    }
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- HOME ---------- */
+    #about {
+      height: 100vh;
+      width: 100%;
+      background: url('image.png') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      will-change: transform;
+    }
+
+    /* ---------- SECTION COLORS ---------- */
+    #skills, #projects, #education, #contact {
+      background: #edebdc;
+      margin: 3rem 0;
+      border-radius: 20px;
+    }
+
+    #certifications { background: #e9fdf0; }
+    #achievements { background: #ffeef5; position: relative; overflow: hidden; }
+
+    /* ---------- SKILLS ---------- */
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+    .skill-box {
+      background: #fff;
+      border: 2px solid #111;
+      border-radius: 12px;
+      padding: 1.5rem;
+      width: 260px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .skill-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 6px 6px 0 #111;
+    }
+
+    /* ---------- PROJECTS ---------- */
+    .projects-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: #fff;
+      border: 2px solid #111;
+      border-radius: 15px;
+      padding: 1.5rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-image {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 2px solid #111;
+      loading: lazy;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 6px 6px 0 #111;
+    }
+
+    /* ---------- CERTIFICATIONS ---------- */
+    .cert-item {
+      background: #2d5a40;
+      color: #fff;
+      border-radius: 8px;
+      padding: 1.2rem 1.5rem;
+      margin: 1rem auto;
+      max-width: 600px;
+      font-weight: 600;
+      box-shadow: 4px 4px 0 #111;
+    }
+
+    /* ---------- EDUCATION ---------- */
+    .roadmap {
+      position: relative;
+      max-width: 700px;
+      margin: 2rem auto;
+      padding-left: 40px;
+      border-left: 4px solid #2d5a40;
+    }
+    .edu-step {
+      position: relative;
+      margin-bottom: 2rem;
+      padding-left: 25px;
+    }
+    .edu-step::before {
+      content: '';
+      position: absolute;
+      left: -12px;
+      top: 10px;
+      width: 20px;
+      height: 20px;
+      background: #e778a8;
+      border: 3px solid #111;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(231,120,168,0.5);
+    }
+
+    /* ---------- ACHIEVEMENTS ---------- */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .achievement-card {
+      background: #111;
+      color: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 5px 5px 0 #e778a8;
+      transition: transform 0.25s ease;
+    }
+    .achievement-card:nth-child(even) {
+      background: #e778a8;
+      box-shadow: 5px 5px 0 #111;
+    }
+    .achievement-card:hover {
+      transform: scale(1.03);
+    }
+
+    /* ---------- CONTACT ---------- */
+    .contact-info {
+      background: #fff;
+      border: 2px solid #111;
+      border-radius: 10px;
+      padding: 1.5rem 2rem;
+      max-width: 500px;
+      margin: auto;
+      text-align: center;
+      box-shadow: 4px 4px 0 #111;
+      line-height: 1.8;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #2d5a40;
+      color: #ddd;
+      text-align: center;
+      padding: 1.5rem 0;
+      font-size: 0.9rem;
+      border-radius: 30px 30px 0 0;
+    }
+
+    /* ---------- SOCIAL ICONS ---------- */
+    .social-icons {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 2000;
+    }
+
+    .social-icons a svg {
+      width: 28px; /* smaller size for all screens */
+      height: 28px;
+      fill: #e778a8;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      opacity: 0.9;
+    }
+
+    .social-icons a svg:hover {
+      transform: scale(1.15);
+      opacity: 1;
+    }
+
+    /* ---------- CONFETTI ---------- */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fall 2.5s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0); opacity: 1; }
+      100% { transform: translateY(400px) rotate(360deg); opacity: 0; }
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 768px) {
+      header { display: none; }
+      #about { background: url('mobile.png') center/cover no-repeat; }
+      .project-image { height: 150px; }
+      .social-icons {
+        right: 12px;
+        bottom: 15px;
+      }
+      .social-icons a svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <h1>Ashmar Sharoon</h1>
+      <ul>
+        <li><a href="#about">Home</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <section id="about"></section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-container">
+      <div class="skill-box"><b>Programming:</b><br>Python, HTML5, CSS3, JavaScript</div>
+      <div class="skill-box"><b>Machine Learning:</b><br>Scikit-Learn, TensorFlow, PyTorch</div>
+      <div class="skill-box"><b>Cloud:</b><br>Flask, Netlify</div>
+      <div class="skill-box"><b>Tools:</b><br>VS Code, Pycharm, GitHub</div>
+      <div class="skill-box"><b>Soft Skills:</b><br>Communication, Time Management</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-container">
+      <div class="project-card">
+        <img src="image1.png" alt="Project 1" class="project-image" />
+        <h3>💡 Real-Time Snatch Identifier</h3>
+        <p>Developed a real-time alert system using Python, OpenCV, and Twilio.</p>
+      </div>
+      <div class="project-card">
+        <img src="image2.png" alt="Project 2" class="project-image" />
+        <h3>🎯 Real-Time Focus Monitor</h3>
+        <p>Built a Chrome extension powered by TensorFlow.js to track engagement.</p>
+      </div>
+      <div class="project-card">
+        <img src="image3.png" alt="Project 3" class="project-image" />
+        <h3>💬 Chat Platform with Sentiment Analysis</h3>
+        <p>Developed a chat app integrating NLP sentiment analysis for real-time feedback.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <div class="cert-item">GitKraken: Foundation of Git Certification</div>
+    <div class="cert-item">Oracle: Certified Foundation Associate</div>
+    <div class="cert-item">Great Learning: SQL Projects for Beginners</div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2>Education Roadmap</h2>
+    <div class="roadmap">
+      <div class="edu-step">
+        <h3>🎓 Sri Krishna Arts and Science College</h3>
+        <p>M.Sc. Information Technology — Pursuing 1st Year</p>
+      </div>
+      <div class="edu-step">
+        <h3>🎓 Rathinam College of Arts and Science</h3>
+        <p>B.Sc. Artificial Intelligence and Machine Learning — 7.8 CGPA</p>
+      </div>
+      <div class="edu-step">
+        <h3>🏫 Lisieux Matric Hr. Sec. School</h3>
+        <p>HSC — 66%, SSLC — 73%</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <h2>Achievements & Hackathons</h2>
+    <div class="achievements-grid">
+      <div class="achievement-card">🏆 Winner - Hackstronauts 24-hour Hackathon (SRM)</div>
+      <div class="achievement-card">🎖️ Finalist - Google Developers HackTech 2.0</div>
+      <div class="achievement-card">🥈 Finalist - Karnataka State Police Hackathon</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-info">
+      <p><b>Email:</b> <a href="mailto:ashmarsharoon@gmail.com">ashmarsharoon@gmail.com</a></p>
+      <p><b>Phone:</b> +91-9566412740</p>
+      <p><b>Location:</b> Coimbatore, Tamil Nadu</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Ashmar Sharoon | Built with ❤️ and deployed on 
+      <a href="https://www.netlify.com/" target="_blank">Netlify</a>
+    </p>
+  </footer>
+
+  <!-- FLOATING SOCIAL ICONS -->
+  <div class="social-icons">
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/ashmar-sharoon-b7135a255" target="_blank" title="LinkedIn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 0h-14C2.2 0 0 2.2 0 5v14c0 2.8 2.2 5 5 5h14c2.8 0 5-2.2 5-5V5c0-2.8-2.2-5-5-5zm-11 19H5v-9h3v9zm-1.5-10.3c-1 0-1.8-.8-1.8-1.8S6.5 5 7.5 5s1.8.7 1.8 1.7-.8 1.8-1.8 1.8zm13.5 10.3h-3v-4.8c0-1.1 0-2.4-1.5-2.4s-1.8 1.1-1.8 2.3v4.9h-3v-9h2.9v1.2h.1c.4-.8 1.5-1.6 3.1-1.6 3.3 0 3.9 2.2 3.9 5.1v4.3z"/></svg>
+    </a>
+    <!-- GitHub -->
+    <a href="https://github.com/Ashmar001" target="_blank" title="GitHub">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.4.7-4.1-1.6-4.1-1.6a3.3 3.3 0 0 0-1.4-1.8c-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.6 1.3 3.2 1 .1-.7.4-1.3.7-1.6-2.7-.3-5.6-1.3-5.6-6a4.6 4.6 0 0 1 1.2-3.2c-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1a4.6 4.6 0 0 1 1.2 3.2c0 4.7-2.9 5.7-5.6 6 .4.3.8 1 .8 2v3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
+    </a>
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          if (entry.target.id === 'achievements') spawnConfetti(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+    function spawnConfetti(container) {
+      for (let i = 0; i < 20; i++) {
+        const conf = document.createElement('div');
+        conf.className = 'confetti';
+        conf.style.left = Math.random() * 100 + '%';
+        conf.style.background = Math.random() > 0.5 ? '#e778a8' : '#2d5a40';
+        conf.style.animationDelay = Math.random() * 2 + 's';
+        container.appendChild(conf);
+        setTimeout(() => conf.remove(), 2500);
+      }
+    }
+
+    document.addEventListener('touchmove', () => {}, { passive: true });
+    window.addEventListener('scroll', () => {}, { passive: true });
+  </script>
+</body>
+</html>
